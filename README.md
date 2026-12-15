@@ -58,6 +58,7 @@ from_low_level_to_high_level: ESP32 firmware -> micro-ROS -> ROS 2 -> robot lear
 | [**level01_ros_assignment**](https://github.com/kk-Dollar/level01_ros_assignment/tree/krishna/nav2-assignment) | Manual Nav2 bring-up (map_server, AMCL, NavFn, DWB) for a differential-drive robot in Gazebo | ROS 2 · Nav2 · Gazebo |
 | [**Learning-ROS2**](https://github.com/kk-Dollar/Learning-ROS2) | Working through ROS 2 for robotics programming | C++ · ROS 2 |
 | [**ServoX**](https://github.com/kk-Dollar/ServoX) | 3D-printed 3-DOF arm executing MoveIt 2 plans on real servos via ros2_control and micro-ROS | ROS 2 · MoveIt 2 · ESP32 |
+| [**Gesture Motor**](https://github.com/kk-Dollar/robomanthan_assignment) · [▶ demo](https://kk-dollar.github.io/Projects_demo/#gesture-motor) | Raised fingers seen by a webcam (MediaPipe) set a DC motor's speed over WiFi/UDP to an ESP32, with a 500 ms failsafe | Python · MediaPipe · ESP32 |
 | [**Vector**](https://github.com/kk-Dollar/Vector) · [**NOXBOT**](https://github.com/kk-Dollar/NOXBOT) | 2-wheel and 4-wheel robots, firmware in C | C · ESP32 |
 
 ### 🛠️ Tech stack
