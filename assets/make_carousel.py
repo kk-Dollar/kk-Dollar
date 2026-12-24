@@ -14,14 +14,10 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-CARDS = [
-    "thumbnails/bitbot2_opencv.jpg",
-    "thumbnails/bitbot2_nav2.jpg",
-    "thumbnails/robokingbot_fleet.jpg",
-    "thumbnails/humanoid_arm.jpg",
-    "thumbnails/car_painting_cell.jpg",
-    "thumbnails/servox.jpg",
-    "thumbnails/aloha_act.jpg",
+CARDS = [  # one standout project per field
+    "thumbnails/robokingbot_fleet.jpg",   # mobile robots
+    "thumbnails/humanoid_arm.jpg",        # manipulation
+    "thumbnails/aloha_act.jpg",           # robot learning
 ]
 OUT = ROOT / "demo_carousel.svg"
 
