@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 CARDS = [
     "thumbnails/bitbot2_opencv.jpg",
     "thumbnails/bitbot2_nav2.jpg",
+    "thumbnails/robokingbot_fleet.jpg",
     "thumbnails/humanoid_arm.jpg",
     "thumbnails/car_painting_cell.jpg",
     "thumbnails/servox.jpg",

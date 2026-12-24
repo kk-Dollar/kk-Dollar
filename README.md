@@ -31,7 +31,7 @@ from_low_level_to_high_level: ESP32 firmware -> micro-ROS -> ROS 2 -> robot lear
 ### 🎬 Project demos
 
 <p align="center">
-  <a href="https://kk-dollar.github.io/Projects_demo/"><img src="assets/demo_carousel.svg" width="100%" alt="Project demos carousel: BITBot2, BITBot2 Nav2, Humanoid Arm, Car Painting Cell, ServoX, ALOHA ACT" /></a>
+  <a href="https://kk-dollar.github.io/Projects_demo/"><img src="assets/demo_carousel.svg" width="100%" alt="Project demos carousel: BITBot2, BITBot2 Nav2, RobokingBot fleet, Humanoid Arm, Car Painting Cell, ServoX, ALOHA ACT" /></a>
 </p>
 
 <p align="center">
@@ -51,6 +51,7 @@ from_low_level_to_high_level: ESP32 firmware -> micro-ROS -> ROS 2 -> robot lear
 
 | Project | Description | Stack |
 |---|---|---|
+| [**RobokingBot**](https://github.com/kk-Dollar/RobokingBot) | Warehouse AMR (designed in Fusion 360) navigating with Nav2, plus a fleet manager running 3 robots: task allocation, aisle traffic control and deadlock recovery | ROS 2 · Nav2 · Gazebo · Python |
 | [**Robot-Imitation-Learning**](https://github.com/kk-Dollar/Robot-Imitation-Learning) | Action Chunking Transformer (ACT) policy for learning manipulation from demonstrations | Python · PyTorch |
 | [**Humanoid_arm**](https://github.com/kk-Dollar/Humanoid_arm) | Bimanual OpenArm in MuJoCo: YOLOv8 finds a cube, MoveIt 2 grasps it, hands it between arms and places it | ROS 2 · MoveIt 2 · YOLOv8 |
 | [**Car-painting-robot**](https://github.com/kk-Dollar/Car-painting-robot) | Robotic car-painting cell: UR10 arm on a 3-axis gantry, simulated in RoboDK | Python · RoboDK |
