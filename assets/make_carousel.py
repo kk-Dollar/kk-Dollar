@@ -1,6 +1,6 @@
 """Build assets/demo_carousel.svg: a Hotstar-style auto-sliding demo carousel.
 
-Shows two thumbnails at a time and slides one card left every HOLD seconds,
+Shows two thumbnails at a time and slides one card left after that card's hold time,
 looping forever. Thumbnails are embedded as base64 JPEGs because GitHub's
 image proxy blocks external references inside SVGs.
 
@@ -14,15 +14,17 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-CARDS = [  # one standout project per field
-    "thumbnails/robokingbot_fleet.jpg",   # mobile robots
-    "thumbnails/humanoid_arm.jpg",        # manipulation
-    "thumbnails/aloha_act.jpg",           # robot learning
+CARDS = [  # (thumbnail, seconds it stays as the left card): standout projects first and longer
+    ("thumbnails/robokingbot_fleet.jpg", 4.5),   # mobile robots
+    ("thumbnails/humanoid_arm.jpg", 4.5),        # manipulation
+    ("thumbnails/aloha_act.jpg", 4.5),           # robot learning
+    ("thumbnails/bitbot2_opencv.jpg", 2.8),      # real robot
+    ("thumbnails/car_painting_cell.jpg", 2.8),   # industrial
 ]
 OUT = ROOT / "demo_carousel.svg"
 
 CARD_W, CARD_H, GAP, PAD = 640, 360, 20, 10
-HOLD, SLIDE = 3.2, 0.7          # seconds a pair stays put / seconds to slide
+SLIDE = 0.7                     # seconds to slide
 STEP = CARD_W + GAP
 VIEW_W = 2 * CARD_W + GAP + 2 * PAD
 DOTS_Y = CARD_H + 2 * PAD + 14
@@ -42,16 +44,18 @@ def pct(t, total):
 
 def main():
     n = len(CARDS)
-    total = n * (HOLD + SLIDE)
-    imgs = [embed(p) for p in CARDS]
+    holds = [h for _, h in CARDS]
+    starts = [sum(h + SLIDE for h in holds[:i]) for i in range(n + 1)]
+    total = starts[n]
+    imgs = [embed(p) for p, _ in CARDS]
     strip = imgs + imgs[:2]  # repeat the first two so the loop wraps seamlessly
 
     # Strip keyframes: hold at -i*STEP, then ease to -(i+1)*STEP.
     frames = []
     for i in range(n):
-        t0 = i * (HOLD + SLIDE)
+        t0 = starts[i]
         frames.append(f"{pct(t0, total)}{{transform:translateX({-i * STEP}px);animation-timing-function:linear}}")
-        frames.append(f"{pct(t0 + HOLD, total)}{{transform:translateX({-i * STEP}px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}")
+        frames.append(f"{pct(t0 + holds[i], total)}{{transform:translateX({-i * STEP}px);animation-timing-function:cubic-bezier(.65,0,.35,1)}}")
     frames.append(f"100%{{transform:translateX({-n * STEP}px)}}")
 
     # One keyframe set per dot: lit while its card is the left-hand card.
@@ -59,8 +63,8 @@ def main():
     eps = 0.01
     dot_css = []
     for j in range(n):
-        lit_from = j * (HOLD + SLIDE) - (SLIDE / 2 if j else 0)
-        lit_to = (j + 1) * (HOLD + SLIDE) - SLIDE / 2
+        lit_from = starts[j] - (SLIDE / 2 if j else 0)
+        lit_to = starts[j + 1] - SLIDE / 2
         if j == 0:
             kf = f"0%{on}{pct(lit_to, total)}{on}{pct(lit_to + eps, total)}{off}{pct(total - SLIDE / 2, total)}{off}{pct(total - SLIDE / 2 + eps, total)}{on}100%{on}"
         else:

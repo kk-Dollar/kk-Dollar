@@ -31,7 +31,7 @@ from_low_level_to_high_level: ESP32 firmware -> micro-ROS -> ROS 2 -> robot lear
 ### 🎬 Project demos
 
 <p align="center">
-  <a href="https://kk-dollar.github.io/Projects_demo/"><img src="assets/demo_carousel.svg" width="100%" alt="Project demos carousel: RobokingBot fleet, Humanoid Arm, ALOHA ACT" /></a>
+  <a href="https://kk-dollar.github.io/Projects_demo/"><img src="assets/demo_carousel.svg" width="100%" alt="Project demos carousel: RobokingBot fleet, Humanoid Arm, ALOHA ACT, BITBot2, Car Painting Cell" /></a>
 </p>
 
 <p align="center">
